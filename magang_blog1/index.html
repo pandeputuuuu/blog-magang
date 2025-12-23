@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blog Magang — Aplikasi Peminjaman Ruangan</title>
+  <meta name="description" content="Dokumentasi magang: pengembangan web aplikasi peminjaman ruangan di Biro Keuangan dan Umum (Undiksha)." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🛠️</text></svg>">
+
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --surface:#111217;
+      --card:#0f1115;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --border:#1f2937;
+      --brand:#22d3ee;
+      --brand2:#06b6d4;
+      --ring: rgba(34,211,238,.25);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", Arial;
+      background: radial-gradient(1000px 700px at 100% 0%, rgba(34,211,238,.12), transparent 60%), var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:var(--brand); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{width:min(1100px,92%); margin-inline:auto}
+    .muted{color:var(--muted)}
+    .chip{
+      display:inline-flex; gap:.4rem; align-items:center;
+      padding:.2rem .6rem; border:1px solid var(--border); border-radius:999px;
+      font-size:.82rem; color:var(--muted);
+    }
+    .btn{
+      display:inline-flex; align-items:center; gap:.5rem;
+      padding:.6rem .9rem; border-radius:12px;
+      border:1px solid var(--border);
+      background:var(--surface); color:var(--text);
+    }
+    .btn:hover{border-color:var(--brand)}
+    .btn.primary{
+      background:linear-gradient(135deg, var(--brand), var(--brand2));
+      color:#001015; border-color:transparent; font-weight:700;
+    }
+
+    header{
+      position:sticky; top:0; z-index:50;
+      background: rgba(17,18,23,.75);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:.9rem 0;
+      gap:1rem;
+    }
+    .brand{
+      display:flex; align-items:center; gap:.7rem;
+      font-weight:800;
+    }
+    .logo{
+      width:36px; height:36px; border-radius:12px;
+      display:grid; place-items:center;
+      background:linear-gradient(135deg, var(--brand), var(--brand2));
+      color:#001015; font-weight:900;
+    }
+    nav{display:flex; gap:.6rem; flex-wrap:wrap; align-items:center}
+    nav a{
+      color:var(--text);
+      padding:.5rem .7rem;
+      border-radius:10px;
+      border:1px solid transparent;
+    }
+    nav a:hover{border-color:var(--border); text-decoration:none}
+    nav a.active{background:rgba(34,211,238,.08); border-color:var(--ring)}
+
+    section{padding:2.3rem 0}
+    .grid{display:grid; gap:1rem}
+    @media(min-width:860px){ .grid.cols-2{grid-template-columns: 1.2fr .8fr} }
+    @media(min-width:860px){ .grid.cols-3{grid-template-columns: repeat(3, 1fr)} }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:1.1rem;
+    }
+    .card h3{margin:.2rem 0 .4rem}
+    .hero{
+      padding:2.3rem 0 1.4rem;
+    }
+    .hero h1{
+      margin:.2rem 0 .6rem;
+      font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.6rem);
+      line-height:1.15;
+    }
+    .hero p{margin:.4rem 0 1rem}
+    .heroMedia{
+      border-radius:18px;
+      border:1px solid var(--border);
+      overflow:hidden;
+      background:#0b1320;
+    }
+    .heroMedia img{width:100%; height:100%; display:block; object-fit:cover; aspect-ratio:16/9}
+
+    .kpi{
+      display:grid; gap:.8rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media(min-width:860px){ .kpi{grid-template-columns: repeat(4, minmax(0, 1fr));} }
+    .kpi .card{padding:1rem}
+    .kpi .num{font-size:1.45rem; font-weight:900}
+    .kpi .lbl{color:var(--muted); font-size:.9rem}
+
+    .timeline{
+      display:grid; gap:.9rem;
+    }
+    .step{
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(34,211,238,.06), transparent 40%), var(--card);
+      border-radius:18px;
+      padding:1rem;
+    }
+    .stepTop{display:flex; gap:.7rem; align-items:flex-start}
+    .badge{
+      width:34px;height:34px;border-radius:12px;
+      display:grid;place-items:center;
+      background:rgba(34,211,238,.12);
+      border:1px solid var(--ring);
+      color:var(--brand);
+      font-weight:900;
+      flex:0 0 auto;
+    }
+    .step h3{margin:.1rem 0 .2rem}
+    .twoCol{
+      display:grid; gap:1rem;
+    }
+    @media(min-width:860px){ .twoCol{grid-template-columns: 1fr 1fr} }
+
+    .shot{
+      border-radius:16px; overflow:hidden; border:1px solid var(--border);
+      background:#0b1320;
+    }
+    .shot img{width:100%; height:100%; object-fit:contain; display:block; aspect-ratio:16/9}
+    .shot .cap{padding:.8rem .9rem; color:var(--muted); font-size:.92rem; background:rgba(17,18,23,.6)}
+
+    footer{
+      border-top:1px solid var(--border);
+      padding:2rem 0;
+      color:var(--muted);
+    }
+    ul{margin:.5rem 0; padding-left:1.1rem}
+    li{margin:.25rem 0}
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <div style="font-weight:900;line-height:1.1">Blog Magang</div>
+        <div class="muted" style="font-size:.9rem">Pande Putu Agus Sanajaya P.</div>
+      </div>
+    </div>
+    <nav aria-label="Navigasi">
+      <a href="#ringkas" class="active">Ringkas</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#tahap">Tahap</a>
+      <a href="#fitur">Fitur</a>
+      <a href="#kendala">Kendala</a>
+      <a href="#dokumentasi">Dokumentasi</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero" id="ringkas">
+    <div class="grid cols-2">
+      <div>
+        <span class="chip">📍 Biro Keuangan dan Umum — Undiksha</span>
+        <h1>Dokumentasi Magang & Pengembangan Web Aplikasi Peminjaman Ruangan</h1>
+        <p class="muted">
+          Fokus utama magang saya adalah membangun sistem peminjaman ruangan berbasis web untuk membantu proses booking,
+          menampilkan jadwal ruangan secara real-time, dan menyediakan manajemen terstruktur untuk user dan admin.
+        </p>
+
+        <div class="toolbar" style="display:flex; gap:.6rem; flex-wrap:wrap">
+          <a class="btn primary" href="#tahap">Lihat Tahap Pengerjaan →</a>
+          <a class="btn" href="#dokumentasi">Lihat Dokumentasi</a>
+        </div>
+
+        <div class="kpi" style="margin-top:1.2rem">
+          <div class="card">
+            <div class="num">150</div>
+            <div class="lbl">Hari magang (4 Aug – 31 Des 2025)</div>
+          </div>
+          <div class="card">
+            <div class="num">Full-Stack</div>
+            <div class="lbl">Peran pengembangan (mandiri)</div>
+          </div>
+          <div class="card">
+            <div class="num">Laravel</div>
+            <div class="lbl">Backend + MVC</div>
+          </div>
+          <div class="card">
+            <div class="num">MySQL</div>
+            <div class="lbl">Database (Laragon)</div>
+          </div>
+        </div>
+
+        <p class="muted" style="margin-top:1rem;font-size:.95rem">
+          Tech stack utama: Laravel, TailwindCSS, MySQL, Laragon, VS Code (serta integrasi antarmuka interaktif).
+        </p>
+      </div>
+
+      <div class="heroMedia">
+        <!-- Ganti hero.jpg dengan foto/ss yang kamu mau -->
+        <img src="assets/img/hero.jpg" alt="Hero dokumentasi magang (ganti dengan gambar kamu)">
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYEK -->
+  <section id="proyek">
+    <div class="grid cols-3">
+      <div class="card">
+        <h2 style="margin:.2rem 0 .6rem">Latar Belakang</h2>
+        <p class="muted">
+          Kebutuhan utama adalah mengurangi proses manual dan potensi benturan jadwal, dengan menampilkan ketersediaan ruangan
+          serta booking yang lebih transparan dan terpusat.
+        </p>
+      </div>
+      <div class="card">
+        <h2 style="margin:.2rem 0 .6rem">Tujuan Proyek</h2>
+        <ul class="muted">
+          <li>Menampilkan jadwal ruangan yang dapat diakses pengguna</li>
+          <li>User dapat melakukan booking sesuai ketersediaan</li>
+          <li>Admin mengelola data ruangan/gedung dan aktivitas peminjaman</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2 style="margin:.2rem 0 .6rem">Ruang Lingkup</h2>
+        <ul class="muted">
+          <li>Autentikasi & pembagian role</li>
+          <li>Booking ruangan & validasi bentrok</li>
+          <li>CRUD ruangan/gedung (admin)</li>
+          <li>Kalender jadwal real-time dari data booking</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAHAP PENGERJAAN -->
+  <section id="tahap">
+    <h2 style="margin:.2rem 0 1rem">Tahap Pengerjaan Proyek</h2>
+    <div class="timeline">
+      <div class="step">
+        <div class="stepTop">
+          <div class="badge">1</div>
+          <div>
+            <h3>Pemahaman Kebutuhan Instansi</h3>
+            <p class="muted">
+              Observasi alur peminjaman ruangan dan diskusi dengan pihak terkait untuk merumuskan kebutuhan sistem
+              (jadwal terpusat, booking terstruktur, role user/admin).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="stepTop">
+          <div class="badge">2</div>
+          <div>
+            <h3>Implementasi Sistem</h3>
+            <p class="muted">
+              Membangun aplikasi dengan Laravel (backend), TailwindCSS (UI), dan MySQL (database) pada lingkungan lokal
+              Laragon + VS Code. Implementasi dilakukan bertahap sesuai rancangan.
+            </p>
+          </div>
+        </div>
+
+        <div class="twoCol" style="margin-top:.9rem">
+          <div class="shot">
+            <img src="assets/img/database-mysql.png" alt="Database MySQL (ganti gambar)">
+            <div class="cap">Struktur database untuk user, ruangan, jadwal, dan booking.</div>
+          </div>
+          <div class="shot">
+            <img src="assets/img/views-structure.png" alt="Struktur folder views (ganti gambar)">
+            <div class="cap">Blade views: auth, components/layouts, dan dashboard.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="stepTop">
+          <div class="badge">3</div>
+          <div>
+            <h3>Pengujian & Penyempurnaan</h3>
+            <p class="muted">
+              Pengujian fungsi utama (login, booking, validasi jadwal, CRUD admin) dan perbaikan bug/penyesuaian UI agar lebih stabil
+              serta mudah dipahami pengguna.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="stepTop">
+          <div class="badge">4</div>
+          <div>
+            <h3>Dokumentasi</h3>
+            <p class="muted">
+              Menyusun dokumentasi sistem pada laporan akhir magang yang memuat alur kerja, fitur yang dikembangkan, dan hasil evaluasi, guna mendukung kemudahan pemeliharaan dan pengembangan sistem selanjutnya.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FITUR UTAMA -->
+  <section id="fitur">
+    <h2 style="margin:.2rem 0 1rem">Fitur yang Saya Kerjakan</h2>
+
+    <div class="twoCol">
+      <div class="card">
+        <h3>📌 Booking Ruangan (User)</h3>
+        <p class="muted">
+          User mengisi ruangan, keperluan, tanggal, dan jam. Data disimpan dan ditampilkan pada jadwal ruangan.
+        </p>
+        <div class="shot" style="margin-top:.8rem">
+          <img src="assets/img/booking.png" alt="Fitur booking (ganti gambar)">
+          <div class="cap">Form booking + penyimpanan data ke database.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🛡️ Autentikasi & Role</h3>
+        <p class="muted">
+          Sistem membedakan hak akses: mahasiswa/dosen/pegawai dapat booking, admin punya akses penuh termasuk manajemen data.
+          Pembatasan akses diterapkan di backend (controller).
+        </p>
+        <div class="shot" style="margin-top:.8rem">
+          <img src="assets/img/login.png" alt="Fitur login (ganti gambar)">
+          <div class="cap">Login untuk mengaktifkan fitur booking & akses admin.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🧩 CRUD Ruangan & Gedung (Admin)</h3>
+        <p class="muted">
+          Admin menambah/mengubah/menghapus ruangan beserta info pendukung (kapasitas/ukuran) agar data selalu terbarui.
+        </p>
+        <div class="shot" style="margin-top:.8rem">
+          <img src="assets/img/crud-admin.png" alt="CRUD admin (ganti gambar)">
+          <div class="cap">Manajemen data ruangan/gedung khusus admin.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🗓️ Kalender Jadwal Terintegrasi</h3>
+        <p class="muted">
+          Data booking diproses menjadi event kalender berdasarkan ruangan, tanggal, dan rentang waktu, sehingga jadwal terbaru terlihat
+          dan meminimalkan benturan.
+        </p>
+        <div class="shot" style="margin-top:.8rem">
+          <img src="assets/img/calendar.png" alt="Kalender jadwal (ganti gambar)">
+          <div class="cap">Kalender: jadwal ruangan tampil terpusat & diperbarui dari booking.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEGIATAN NON-TEKNIS -->
+  <section id="kegiatan">
+    <h2 style="margin:.2rem 0 1rem">Kegiatan Lain Selama Magang</h2>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>🗂️ Persuratan & Administrasi</h3>
+        <p class="muted">
+          Pada awal magang, saya membantu revisi dokumen surat dan pengajuan tanda tangan digital (TTE) sesuai prosedur instansi.
+        </p>
+      </div>
+      <div class="shot">
+        <img src="assets/img/tte.jpg" alt="Dokumentasi persuratan/TTE (ganti gambar)">
+        <div class="cap">Dokumentasi kegiatan administrasi (opsional).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KENDALA & SOLUSI -->
+  <section id="kendala">
+    <h2 style="margin:.2rem 0 1rem">Kendala & Solusi</h2>
+    <div class="grid cols-3">
+      <div class="card">
+        <h3>Hak Akses User/Admin</h3>
+        <p class="muted">
+          Awal sistem belum membedakan akses dengan baik.
+          Solusi: admin sebagai role tertinggi untuk CRUD, user hanya booking/batal booking, tanpa akun hanya lihat jadwal.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Error Kalender & Format Tanggal</h3>
+        <p class="muted">
+          Kendala muncul saat konversi format tanggal untuk event kalender.
+          Solusi: perbaiki query, sesuaikan format tanggal, dan cek migrasi database.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Validasi Double Booking</h3>
+        <p class="muted">
+          Sistem awal belum mendeteksi bentrok waktu pada ruangan yang sama.
+          Solusi: tambah validasi pada controller booking agar jadwal tidak bertabrakan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEKNIS RINGKAS -->
+  <section id="teknis">
+    <h2 style="margin:.2rem 0 1rem">Ringkasan Teknis (MVC)</h2>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Controllers</h3>
+        <p class="muted">Contoh controller yang terlibat dalam sistem:</p>
+        <ul class="muted">
+          <li><b>LabController</b>: kelola data ruangan (CRUD admin)</li>
+          <li><b>LabBookingController</b>: proses booking ruangan</li>
+          <li><b>LabScheduleController</b>: tampilkan jadwal (daftar/kalender)</li>
+          <li><b>HistoryController</b>: riwayat peminjaman</li>
+          <li><b>RescheduleController</b>: ubah jadwal booking</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Models</h3>
+        <p class="muted">Model inti yang merepresentasikan tabel:</p>
+        <ul class="muted">
+          <li><b>User</b>: autentikasi & role</li>
+          <li><b>Lab</b>: data ruangan</li>
+          <li><b>LabsBooking</b>: data booking (relasi user → ruangan)</li>
+          <li><b>ClassSchedule</b>: jadwal kelas (opsional)</li>
+          <li><b>RescheduleRequest</b>: permintaan reschedule</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOKUMENTASI -->
+  <section id="dokumentasi">
+    <h2 style="margin:.2rem 0 1rem">Dokumentasi Lingkungan Magang</h2>
+    <p class="muted">
+      Tempat tempat keseharian melaksanakan magang beserta fasilitas yang didapat untuk menunjang kegiatan magang.
+    </p>
+
+    <div class="grid cols-3">
+      <div class="shot">
+        <img src="assets/img/docs-1.jpg" alt="Dokumentasi 1 (ganti gambar)">
+        <div class="cap">Dokumentasi (opsional)</div>
+      </div>
+      <div class="shot">
+        <img src="assets/img/docs-2.jpg" alt="Dokumentasi 2 (ganti gambar)">
+        <div class="cap">Dokumentasi (opsional)</div>
+      </div>
+      <div class="shot">
+        <img src="assets/img/docs-3.jpg" alt="Dokumentasi 3 (ganti gambar)">
+        <div class="cap">Dokumentasi (opsional)</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <small>© 2025 — Blog Magang • Pande Putu Agus Sanjaya Putra •</small>
+  </div>
+</footer>
+
+<script>
+  // aktifkan nav "active" berdasarkan scroll (simple)
+  const sections = [...document.querySelectorAll("main section[id]")];
+  const links = [...document.querySelectorAll("header nav a")];
+
+  const setActive = () => {
+    const y = window.scrollY + 120;
+    let current = sections[0]?.id;
+    for (const s of sections) {
+      if (s.offsetTop <= y) current = s.id;
+    }
+    links.forEach(a => {
+      a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+    });
+  };
+  window.addEventListener("scroll", setActive);
+  setActive();
+</script>
+</body>
+</html>
